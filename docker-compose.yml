@@ -1,0 +1,42 @@
+services:
+  api:
+    build: .
+    environment:
+      OTA_AGENT_DB: /app/data/ota_agent.db
+      OTA_ALLOWED_ORIGINS: http://127.0.0.1:8501,http://localhost:8501
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ota-data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
+  console:
+    build: .
+    command: ["streamlit", "run", "streamlit_app.py", "--server.address", "0.0.0.0"]
+    environment:
+      BACKEND_URL: http://api:8000
+      HOME: /tmp
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8501:8501"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  ota-data:

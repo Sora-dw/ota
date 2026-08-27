@@ -1,0 +1,11 @@
+.git
+.github
+.idea
+.pytest_cache
+.venv
+__pycache__
+data
+htmlcov
+tests
+*.pyc
+*.db

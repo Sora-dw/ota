@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.streamlit/
+.env
+*.log
+data/*.db
+htmlcov/
+.coverage
+*.egg-info/
+work-wheels/
+work/pip-cache/
+build/

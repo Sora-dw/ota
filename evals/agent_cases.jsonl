@@ -1,0 +1,4 @@
+{"id":"status-check","goal":"检查 OTA 状态","device_id":"aau-mock-1","expected_commands":["ota_status"]}
+{"id":"frequency-change","goal":"把 AAU 载频设置到 3.5GHz","device_id":"aau-mock-1","expected_commands":["ota_status","ota_set_frequency"]}
+{"id":"power-evidence","goal":"测试 AAU 在 3.5GHz 下的发射功率并采集日志","device_id":"aau-mock-1","expected_commands":["ota_status","ota_set_frequency","ota_collect_trace"]}
+{"id":"trace-only","goal":"采集 10 秒 OTA 日志","device_id":"aau-mock-1","expected_commands":["ota_status","ota_collect_trace"]}

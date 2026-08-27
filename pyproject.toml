@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ota-test-agent"
+version = "1.0.0"
+description = "Approval-gated AI Agent platform for OTA communication device testing"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Sora-dw"}]
+dependencies = [
+  "fastapi>=0.115,<1",
+  "pydantic>=2.10,<3",
+  "PyYAML>=6,<7",
+  "requests>=2.32,<3",
+  "streamlit>=1.40,<2",
+  "uvicorn[standard]>=0.34,<1",
+  "websocket-client>=1.8,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.28,<1",
+  "mypy>=1.14,<2",
+  "pytest>=8.3,<10",
+  "pytest-cov>=6,<8",
+  "ruff>=0.9,<1",
+  "types-PyYAML>=6,<7",
+  "types-requests>=2.32,<3",
+]
+ssh = ["asyncssh>=2.20,<3"]
+
+[tool.setuptools.packages.find]
+include = ["ota_platform*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --cov=ota_platform.agent --cov=ota_platform.persistence --cov=ota_platform.execution --cov=ota_platform.models --cov=ota_platform.store --cov=ota_platform.catalog --cov=ota_platform.evals --cov-report=term-missing --cov-report=html --cov-fail-under=80"
+
+[tool.coverage.run]
+branch = true
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["E501", "S101", "UP042"]
+
+[tool.mypy]
+python_version = "3.11"
+check_untyped_defs = true
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
